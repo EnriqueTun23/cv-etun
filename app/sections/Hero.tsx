@@ -55,8 +55,6 @@ export const Hero = () => {
         backgroundSize: "cover, auto 100%, cover, 64px 64px",
       }}
     >
-      <div className="absolute inset-x-0 bottom-0 h-px bg-cyan-400/20" />
-
       <div className="mx-auto grid min-h-[560px] w-full max-w-7xl grid-cols-1 items-center px-4 py-12 sm:px-6 md:min-h-[390px] md:grid-cols-[0.88fr_1.12fr] md:gap-4 md:py-0 lg:min-h-[calc(100svh-6rem)] lg:px-6 xl:min-h-[620px]">
         <div className="relative z-30 mx-auto max-w-xl text-center md:mx-0 md:text-left">
           <p className="mb-3 text-sm font-medium leading-none text-cyan-400 md:text-base">
