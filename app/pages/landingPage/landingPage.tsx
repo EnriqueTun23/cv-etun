@@ -1,5 +1,5 @@
 import { Footer, NavBar } from "~/components";
-import { About, Hero, Jobs, Skills } from "~/sections";
+import { About, Contact, Hero, Jobs, Skills } from "~/sections";
 import gridPattern from "~/assets/decorations/grid-pattern.svg";
 import sectionGlow from "~/assets/images/backgrounds/section-glow.webp";
 import { Projects } from "~/sections/Projects";
@@ -41,6 +41,12 @@ export function LandingPage() {
 
             <div className="px-5 py-6 sm:px-7 sm:py-8 lg:px-8 lg:py-9">
               <Skills />
+            </div>
+
+            <div className="mx-5 h-px bg-white/10 sm:mx-7 lg:mx-8" />
+
+            <div className="px-5 py-6 sm:px-7 sm:py-8 lg:px-8 lg:py-9">
+              <Contact />
             </div>
           </div>
         </div>
