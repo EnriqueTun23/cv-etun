@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import Autoplay from "embla-carousel-autoplay";
 import useEmblaCarousel from "embla-carousel-react";
 import { JobExperienceCard } from "~/components";
 
@@ -78,22 +77,13 @@ const jobs = [
 ];
 
 export const Jobs = () => {
-  const autoplay = useMemo(
-    () =>
-      Autoplay({
-        delay: 3800,
-        stopOnInteraction: false,
-        stopOnMouseEnter: true,
-      }),
-    [],
-  );
   const [emblaRef, emblaApi] = useEmblaCarousel(
     {
       align: "start",
       containScroll: "trimSnaps",
       loop: false,
     },
-    [autoplay],
+    [],
   );
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [scrollSnaps, setScrollSnaps] = useState<number[]>([]);
