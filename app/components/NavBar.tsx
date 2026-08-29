@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { type MouseEvent, useState } from "react";
 
 const navItems = [
   { label: "Inicio", href: "#inicio" },
@@ -26,6 +26,33 @@ export const NavBar = () => {
     });
   };
 
+  const handleNavClick = (
+    event: MouseEvent<HTMLAnchorElement>,
+    href: string,
+  ) => {
+    const target = document.querySelector<HTMLElement>(href);
+
+    if (!target) {
+      setIsMenuOpen(false);
+      return;
+    }
+
+    event.preventDefault();
+    setIsMenuOpen(false);
+
+    const headerHeight =
+      document.querySelector<HTMLElement>("header")?.offsetHeight ?? 0;
+    const top =
+      target.getBoundingClientRect().top + window.scrollY - headerHeight;
+
+    window.scrollTo({
+      top: Math.max(top, 0),
+      behavior: "smooth",
+    });
+
+    window.history.pushState(null, "", href);
+  };
+
   return (
     <header className="sticky top-0 z-50 w-full border-b border-white/5 bg-[#020813]/95 shadow-[0_8px_30px_rgba(0,0,0,0.35)] backdrop-blur-xl">
       <nav
@@ -36,7 +63,7 @@ export const NavBar = () => {
           href="#inicio"
           className="group flex items-center font-black italic tracking-normal"
           aria-label="Ir al inicio"
-          onClick={() => setIsMenuOpen(false)}
+          onClick={(event) => handleNavClick(event, "#inicio")}
         >
           <span className="text-[2rem] leading-none text-cyan-400 drop-shadow-[0_0_10px_rgba(34,211,238,0.55)] sm:text-[2.4rem]">
             E
@@ -54,6 +81,7 @@ export const NavBar = () => {
                 className={`relative block py-3 text-sm font-semibold text-white/90 transition-colors duration-200 hover:text-cyan-400 xl:text-base ${
                   index === 0 ? "text-cyan-400" : ""
                 }`}
+                onClick={(event) => handleNavClick(event, item.href)}
               >
                 {item.label}
                 <span
@@ -156,7 +184,7 @@ export const NavBar = () => {
                 className={`flex items-center justify-between border-b border-white/5 py-4 text-base font-semibold text-white/90 transition-colors hover:text-cyan-400 ${
                   index === 0 ? "text-cyan-400" : ""
                 }`}
-                onClick={() => setIsMenuOpen(false)}
+                onClick={(event) => handleNavClick(event, item.href)}
               >
                 {item.label}
                 <span

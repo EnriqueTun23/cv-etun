@@ -1,4 +1,4 @@
-import { Footer, NavBar } from "~/components";
+import { Footer, NavBar, ScrollToTopButton } from "~/components";
 import { About, Contact, Hero, Jobs, Skills } from "~/sections";
 import gridPattern from "~/assets/decorations/grid-pattern.svg";
 import sectionGlow from "~/assets/images/backgrounds/section-glow.webp";
@@ -51,6 +51,7 @@ export function LandingPage() {
           </div>
         </div>
       </main>
+      <ScrollToTopButton />
       <Footer />
     </>
   );
