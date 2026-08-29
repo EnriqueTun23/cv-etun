@@ -1,9 +1,9 @@
-import React from 'react'
-
 export const Footer = () => {
   return (
-    <footer>
-        <h2>2026 Enrique de Jesus Tun Xix. Todos los derechos reservados</h2>
+    <footer className="flex min-h-10 w-full items-center justify-center border-t border-cyan-400/10 bg-[#020813] px-4 shadow-[0_-10px_35px_rgba(14,165,233,0.08)] sm:min-h-11 sm:px-6 lg:px-8">
+      <p className="w-full text-center text-xs font-medium leading-none text-slate-400 sm:text-sm">
+        &copy; 2025 Enrique de Jesus Tun Xix. Todos los derechos reservados.
+      </p>
     </footer>
-  )
-}
+  );
+};
