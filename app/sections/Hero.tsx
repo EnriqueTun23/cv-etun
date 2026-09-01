@@ -1,4 +1,4 @@
-import heroImage from "~/assets/images/hero/yo.png";
+import heroImage from "~/assets/images/hero/kike2.png";
 import heroGlow from "~/assets/images/backgrounds/hero-glow.webp";
 import gridPattern from "~/assets/decorations/grid-pattern.svg";
 import starField from "~/assets/decorations/star-field.svg";
@@ -47,9 +47,9 @@ export const Hero = () => {
   return (
     <section
       id="inicio"
-      className="relative isolate overflow-hidden bg-[#020813] text-white"
+      className="relative isolate overflow-hidden bg-slate-50 text-slate-950 transition-colors duration-300 dark:bg-[#020813] dark:text-white"
       style={{
-        backgroundImage: `linear-gradient(90deg, rgba(2,8,19,0.99) 0%, rgba(2,8,19,0.94) 42%, rgba(2,8,19,0.76) 100%), url(${heroGlow}), url(${starField}), url(${gridPattern})`,
+        backgroundImage: `var(--hero-overlay), url(${heroGlow}), url(${starField}), url(${gridPattern})`,
         backgroundPosition: "center, right center, center, center",
         backgroundRepeat: "no-repeat, no-repeat, repeat, repeat",
         backgroundSize: "cover, auto 100%, cover, 64px 64px",
@@ -61,12 +61,12 @@ export const Hero = () => {
             &iexcl;Hola! Soy
           </p>
 
-          <h1 className="text-[2.65rem] font-black leading-[1.03] tracking-normal text-white sm:text-6xl md:text-[3.35rem] lg:text-[4.65rem]">
+          <h1 className="text-[2.65rem] font-black leading-[1.03] tracking-normal text-slate-950 dark:text-white sm:text-6xl md:text-[3.35rem] lg:text-[4.65rem]">
             Enrique de Jesus
             <span className="block text-cyan-400">Tun Xix</span>
           </h1>
 
-          <p className="mt-5 max-w-md text-base font-medium leading-7 text-slate-100 sm:text-lg md:text-[1.05rem] lg:text-xl">
+          <p className="mt-5 max-w-md text-base font-medium leading-7 text-slate-700 dark:text-slate-100 sm:text-lg md:text-[1.05rem] lg:text-xl">
             Desarrollador Full Stack apasionado por crear{" "}
             <span className="text-cyan-400">soluciones modernas</span> y
             eficientes.
@@ -75,7 +75,7 @@ export const Hero = () => {
           <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:justify-center md:justify-start">
             <a
               href="#proyectos"
-              className="inline-flex h-11 items-center justify-center gap-3 rounded bg-[#119ef3] px-5 text-sm font-bold text-white shadow-[0_14px_28px_rgba(17,158,243,0.34)] transition hover:bg-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-[#020813] sm:min-w-36"
+              className="inline-flex h-11 items-center justify-center gap-3 rounded bg-[#119ef3] px-5 text-sm font-bold text-white shadow-[0_14px_28px_rgba(17,158,243,0.28)] transition hover:bg-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-slate-50 dark:focus:ring-offset-[#020813] sm:min-w-36"
             >
               Ver mis proyectos
               <svg
@@ -94,7 +94,7 @@ export const Hero = () => {
 
             <button
               type="button"
-              className="inline-flex h-11 items-center justify-center gap-3 rounded border border-white/20 bg-white/[0.02] px-5 text-sm font-bold text-white transition hover:border-cyan-400/70 hover:text-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-[#020813] sm:min-w-32"
+              className="inline-flex h-11 items-center justify-center gap-3 rounded border border-slate-300 bg-white/70 px-5 text-sm font-bold text-slate-900 transition hover:border-cyan-500 hover:text-cyan-700 focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-slate-50 dark:border-white/20 dark:bg-white/[0.02] dark:text-white dark:hover:border-cyan-400/70 dark:hover:text-cyan-300 dark:focus:ring-offset-[#020813] sm:min-w-32"
             >
               Descargar CV
               <svg
@@ -117,7 +117,7 @@ export const Hero = () => {
               <a
                 key={socialLink.label}
                 href={socialLink.href}
-                className="grid size-9 place-items-center rounded-full border border-white/10 bg-white/[0.08] text-white shadow-[0_0_18px_rgba(255,255,255,0.04)] transition hover:border-cyan-400/70 hover:bg-cyan-400/10 hover:text-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-[#020813]"
+                className="grid size-9 place-items-center rounded-full border border-slate-300 bg-white/80 text-slate-900 shadow-[0_10px_22px_rgba(15,23,42,0.08)] transition hover:border-cyan-500 hover:bg-cyan-50 hover:text-cyan-700 focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-slate-50 dark:border-white/10 dark:bg-white/[0.08] dark:text-white dark:shadow-[0_0_18px_rgba(255,255,255,0.04)] dark:hover:border-cyan-400/70 dark:hover:bg-cyan-400/10 dark:hover:text-cyan-300 dark:focus:ring-offset-[#020813]"
                 aria-label={socialLink.label}
               >
                 {socialLink.icon}

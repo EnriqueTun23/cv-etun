@@ -148,18 +148,18 @@ export const Projects = () => {
   }, [isModalOpen]);
 
   return (
-    <section id="proyectos" className="text-white">
+    <section id="proyectos" className="text-slate-950 transition-colors duration-300 dark:text-white">
       <div className="mb-6 flex flex-col gap-4 sm:mb-7 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-4">
           <span className="h-1 w-8 rounded-full bg-cyan-400 shadow-[0_0_14px_rgba(34,211,238,0.75)]" />
-          <h2 className="text-2xl font-extrabold tracking-normal text-white sm:text-3xl">
+          <h2 className="text-2xl font-extrabold tracking-normal text-slate-950 dark:text-white sm:text-3xl">
             Proyectos destacados
           </h2>
         </div>
 
         <button
           type="button"
-          className="inline-flex h-11 items-center justify-center rounded-md border border-white/20 bg-white/[0.03] px-5 text-sm font-bold text-white transition hover:border-cyan-400/70 hover:text-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-[#04111f] sm:self-auto"
+          className="inline-flex h-11 items-center justify-center rounded-md border border-slate-300 bg-white/70 px-5 text-sm font-bold text-slate-900 transition hover:border-cyan-500 hover:text-cyan-700 focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-white dark:border-white/20 dark:bg-white/[0.03] dark:text-white dark:hover:border-cyan-400/70 dark:hover:text-cyan-300 dark:focus:ring-offset-[#04111f] sm:self-auto"
           onClick={() => setIsModalOpen(true)}
         >
           Ver todos los proyectos
@@ -182,7 +182,7 @@ export const Projects = () => {
 
         <button
           type="button"
-          className="absolute left-0 top-1/2 z-10 hidden size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/10 bg-slate-900/85 text-white shadow-[0_12px_30px_rgba(0,0,0,0.25)] transition hover:border-cyan-400/70 hover:text-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-300 md:grid"
+            className="absolute left-0 top-1/2 z-10 hidden size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-slate-200 bg-white/90 text-slate-900 shadow-[0_12px_30px_rgba(15,23,42,0.16)] transition hover:border-cyan-500 hover:text-cyan-700 focus:outline-none focus:ring-2 focus:ring-cyan-300 dark:border-white/10 dark:bg-slate-900/85 dark:text-white dark:shadow-[0_12px_30px_rgba(0,0,0,0.25)] dark:hover:border-cyan-400/70 dark:hover:text-cyan-300 md:grid"
           aria-label="Proyecto anterior"
           onClick={scrollPrev}
         >
@@ -202,7 +202,7 @@ export const Projects = () => {
 
         <button
           type="button"
-          className="absolute right-0 top-1/2 z-10 hidden size-11 translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/10 bg-slate-900/85 text-white shadow-[0_12px_30px_rgba(0,0,0,0.25)] transition hover:border-cyan-400/70 hover:text-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-300 md:grid"
+            className="absolute right-0 top-1/2 z-10 hidden size-11 translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-slate-200 bg-white/90 text-slate-900 shadow-[0_12px_30px_rgba(15,23,42,0.16)] transition hover:border-cyan-500 hover:text-cyan-700 focus:outline-none focus:ring-2 focus:ring-cyan-300 dark:border-white/10 dark:bg-slate-900/85 dark:text-white dark:shadow-[0_12px_30px_rgba(0,0,0,0.25)] dark:hover:border-cyan-400/70 dark:hover:text-cyan-300 md:grid"
           aria-label="Proyecto siguiente"
           onClick={scrollNext}
         >
@@ -229,7 +229,7 @@ export const Projects = () => {
             className={`size-3 rounded-full transition ${
               selectedIndex === index
                 ? "bg-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.8)]"
-                : "bg-slate-600/70 hover:bg-slate-400"
+                : "bg-slate-300 hover:bg-slate-400 dark:bg-slate-600/70 dark:hover:bg-slate-400"
             }`}
             aria-label={`Ir al grupo de proyectos ${index + 1}`}
             onClick={() => scrollTo(index)}
@@ -239,29 +239,29 @@ export const Projects = () => {
 
       {isModalOpen ? (
         <div
-          className="fixed inset-0 z-[9999] isolate flex items-center justify-center overflow-hidden bg-black/85 px-4 py-6 backdrop-blur-lg sm:px-6"
+          className="fixed inset-0 z-[9999] isolate flex items-stretch justify-center overflow-hidden bg-slate-950/35 p-3 backdrop-blur-lg dark:bg-black/85 sm:items-center sm:px-6 sm:py-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="all-projects-title"
           onMouseDown={() => setIsModalOpen(false)}
         >
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_8%,rgba(56,189,248,0.32),rgba(2,8,19,0.78)_36%,rgba(0,0,0,0.94)_100%)]" />
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_8%,rgba(14,165,233,0.28),rgba(240,249,255,0.7)_36%,rgba(248,250,252,0.86)_100%)] dark:bg-[radial-gradient(circle_at_50%_8%,rgba(56,189,248,0.32),rgba(2,8,19,0.78)_36%,rgba(0,0,0,0.94)_100%)]" />
           <div className="pointer-events-none absolute left-1/2 top-1/2 h-[82svh] w-[78rem] max-w-[92vw] -translate-x-1/2 -translate-y-1/2 rounded-[2rem] bg-cyan-400/10 blur-3xl" />
 
           <div
-            className="relative z-10 max-h-[82svh] w-full max-w-5xl overflow-hidden rounded-[1.35rem] border-2 border-cyan-300/55 bg-[linear-gradient(145deg,rgba(10,39,64,0.99)_0%,rgba(3,15,29,0.99)_42%,rgba(1,9,18,0.99)_100%)] ring-8 ring-cyan-400/10 shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_34px_110px_rgba(0,0,0,0.9),0_0_90px_rgba(34,211,238,0.34)]"
+            className="relative z-10 flex max-h-[calc(100svh-1.5rem)] w-full max-w-5xl flex-col overflow-hidden rounded-xl border-2 border-cyan-500/35 bg-[linear-gradient(145deg,rgba(255,255,255,0.99)_0%,rgba(240,249,255,0.99)_48%,rgba(224,242,254,0.99)_100%)] ring-4 ring-cyan-500/10 shadow-[0_0_0_1px_rgba(15,23,42,0.06),0_34px_110px_rgba(15,23,42,0.25),0_0_90px_rgba(14,165,233,0.2)] dark:border-cyan-300/55 dark:bg-[linear-gradient(145deg,rgba(10,39,64,0.99)_0%,rgba(3,15,29,0.99)_42%,rgba(1,9,18,0.99)_100%)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_34px_110px_rgba(0,0,0,0.9),0_0_90px_rgba(34,211,238,0.34)] sm:max-h-[82svh] sm:rounded-[1.35rem] sm:ring-8"
             onMouseDown={(event) => event.stopPropagation()}
           >
             <div className="pointer-events-none absolute -left-32 -top-32 size-72 rounded-full bg-cyan-300/25 blur-3xl" />
             <div className="pointer-events-none absolute -bottom-36 right-0 size-80 rounded-full bg-sky-500/20 blur-3xl" />
             <div className="pointer-events-none absolute inset-0 rounded-[1.2rem] bg-[linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0)_24%)]" />
 
-            <div className="relative flex items-center justify-between gap-4 border-b border-cyan-300/25 bg-cyan-400/[0.04] px-5 py-4 sm:px-6">
+            <div className="relative flex items-center justify-between gap-3 border-b border-cyan-500/20 bg-cyan-50/70 px-4 py-3 dark:border-cyan-300/25 dark:bg-cyan-400/[0.04] sm:gap-4 sm:px-6 sm:py-4">
               <div className="flex items-center gap-4">
                 <span className="h-1 w-8 rounded-full bg-cyan-400 shadow-[0_0_14px_rgba(34,211,238,0.75)]" />
                 <h3
                   id="all-projects-title"
-                  className="text-xl font-extrabold text-white sm:text-2xl"
+                  className="text-lg font-extrabold leading-tight text-slate-950 dark:text-white sm:text-2xl"
                 >
                   Todos los proyectos
                 </h3>
@@ -269,7 +269,7 @@ export const Projects = () => {
 
               <button
                 type="button"
-                className="grid size-10 shrink-0 place-items-center rounded-md border border-white/15 bg-white/[0.03] text-white transition hover:border-cyan-400/70 hover:text-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-300"
+                className="grid size-10 shrink-0 place-items-center rounded-md border border-slate-300 bg-white/80 text-slate-900 transition hover:border-cyan-500 hover:text-cyan-700 focus:outline-none focus:ring-2 focus:ring-cyan-300 dark:border-white/15 dark:bg-white/[0.03] dark:text-white dark:hover:border-cyan-400/70 dark:hover:text-cyan-300"
                 aria-label="Cerrar modal"
                 onClick={() => setIsModalOpen(false)}
               >
@@ -288,8 +288,8 @@ export const Projects = () => {
               </button>
             </div>
 
-            <div className="relative max-h-[calc(82svh-4.75rem)] overflow-y-auto p-5 sm:p-6">
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="relative flex-1 overflow-y-auto p-4 sm:max-h-[calc(82svh-4.75rem)] sm:p-6">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {projects.map((project) => (
                   <CardProjects key={project.title} {...project} />
                 ))}

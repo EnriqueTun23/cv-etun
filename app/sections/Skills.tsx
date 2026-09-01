@@ -93,7 +93,7 @@ const reactLogo = (
 const skillsByCategory = {
   Frontend: [
     { name: "React", logo: reactLogo, color: "text-cyan-400" },
-    { name: "Next.js", logo: "N", color: "text-white" },
+    { name: "Next.js", logo: "N", color: "text-slate-950 dark:text-white" },
     { name: "TypeScript", logo: "TS", color: "text-sky-300" },
     { name: "JavaScript", logo: "JS", color: "text-yellow-300" },
     { name: "Tailwind CSS", logo: "~", color: "text-cyan-400" },
@@ -107,7 +107,7 @@ const skillsByCategory = {
   ],
   Backend: [
     { name: "Node.js", logo: "N", color: "text-lime-400" },
-    { name: "Express", logo: "Ex", color: "text-white" },
+    { name: "Express", logo: "Ex", color: "text-slate-950 dark:text-white" },
     { name: "PostgreSQL", logo: "PG", color: "text-sky-300" },
     { name: "MySQL", logo: "SQL", color: "text-cyan-300" },
     { name: "SQLite", logo: "DB", color: "text-blue-300" },
@@ -121,7 +121,7 @@ const skillsByCategory = {
   ],
   DevOps: [
     { name: "Docker", logo: "D", color: "text-sky-400" },
-    { name: "GitHub", logo: "GH", color: "text-white" },
+    { name: "GitHub", logo: "GH", color: "text-slate-950 dark:text-white" },
     { name: "Google Cloud", logo: "G", color: "text-cyan-300" },
     { name: "CI/CD", logo: "CI", color: "text-cyan-400" },
   ],
@@ -138,31 +138,31 @@ export const Skills = () => {
     useState<(typeof skillCategories)[number]>("Frontend");
 
   return (
-    <section className="grid gap-9 text-white lg:grid-cols-[0.86fr_1.14fr] lg:gap-10">
-      <div id="formacion">
+    <section className="grid min-w-0 gap-9 text-slate-950 transition-colors duration-300 dark:text-white lg:grid-cols-[minmax(0,0.86fr)_minmax(0,1.14fr)] lg:gap-10">
+      <div id="formacion" className="min-w-0">
         <div className="mb-7 flex items-center gap-4">
           <span className="h-1 w-8 rounded-full bg-cyan-400 shadow-[0_0_14px_rgba(34,211,238,0.75)]" />
-          <h2 className="text-2xl font-extrabold tracking-normal text-white sm:text-3xl">
+          <h2 className="text-2xl font-extrabold tracking-normal text-slate-950 dark:text-white sm:text-3xl">
             Formación académica
           </h2>
         </div>
 
-        <div className="relative space-y-8 pl-16">
-          <span className="absolute left-6 top-8 h-[calc(100%-4rem)] w-px bg-cyan-400/45" />
+        <div className="relative min-w-0 space-y-8 pl-14 sm:pl-16">
+          <span className="absolute left-6 top-8 h-[calc(100%-4rem)] w-px bg-cyan-500/45 dark:bg-cyan-400/45" />
 
           {education.map((item) => (
-            <article key={item.title} className="relative">
-              <div className="absolute -left-16 top-0 grid size-12 place-items-center rounded-full border border-cyan-400/25 bg-[#082034] text-white shadow-[0_0_22px_rgba(14,165,233,0.16)]">
+            <article key={item.title} className="relative min-w-0">
+              <div className="absolute -left-14 top-0 grid size-11 place-items-center rounded-full border border-cyan-500/25 bg-cyan-50 text-cyan-700 shadow-[0_10px_24px_rgba(14,165,233,0.12)] dark:border-cyan-400/25 dark:bg-[#082034] dark:text-white dark:shadow-[0_0_22px_rgba(14,165,233,0.16)] sm:-left-16 sm:size-12">
                 {item.icon}
               </div>
 
-              <h3 className="text-base font-extrabold leading-6 text-white sm:text-lg">
+              <h3 className="break-words text-base font-extrabold leading-6 text-slate-950 dark:text-white sm:text-lg">
                 {item.title}
               </h3>
-              <p className="mt-2 text-sm font-medium text-slate-300">
+              <p className="mt-2 text-sm font-medium text-slate-600 dark:text-slate-300">
                 {item.institution}
               </p>
-              <p className="mt-2 text-sm font-medium text-slate-400">
+              <p className="mt-2 text-sm font-medium text-slate-500 dark:text-slate-400">
                 {item.dates}
               </p>
             </article>
@@ -172,24 +172,24 @@ export const Skills = () => {
 
       <div
         id="habilidades"
-        className="border-t border-white/10 pt-8 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0"
+        className="min-w-0 overflow-hidden border-t border-slate-200 pt-8 dark:border-white/10 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0"
       >
         <div className="mb-6 flex items-center gap-4">
           <span className="h-1 w-8 rounded-full bg-cyan-400 shadow-[0_0_14px_rgba(34,211,238,0.75)]" />
-          <h2 className="text-2xl font-extrabold tracking-normal text-white sm:text-3xl">
+          <h2 className="text-2xl font-extrabold tracking-normal text-slate-950 dark:text-white sm:text-3xl">
             Habilidades
           </h2>
         </div>
 
-        <div className="mb-6 flex gap-3 overflow-x-auto pb-1">
+        <div className="mb-6 flex max-w-full gap-3 overflow-x-auto pb-2">
           {skillCategories.map((category) => (
             <button
               key={category}
               type="button"
-              className={`h-11 shrink-0 rounded-md px-5 text-sm font-bold transition focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-[#04111f] ${
+              className={`h-11 shrink-0 rounded-md px-5 text-sm font-bold transition focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-[#04111f] ${
                 activeCategory === category
                   ? "bg-[#119ef3] text-white shadow-[0_12px_24px_rgba(17,158,243,0.28)]"
-                  : "bg-slate-900/80 text-slate-300 hover:bg-slate-800 hover:text-white"
+                  : "bg-slate-100 text-slate-700 hover:bg-slate-200 hover:text-slate-950 dark:bg-slate-900/80 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
               }`}
               onClick={() => setActiveCategory(category)}
             >
@@ -198,18 +198,18 @@ export const Skills = () => {
           ))}
         </div>
 
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4">
+        <div className="grid min-w-0 grid-cols-1 gap-4 min-[360px]:grid-cols-2 sm:grid-cols-3 xl:grid-cols-4">
           {skillsByCategory[activeCategory].map((skill) => (
             <article
               key={skill.name}
-              className="flex min-h-28 flex-col items-center justify-center rounded-lg border border-white/5 bg-[#061524]/80 p-4 text-center shadow-[0_18px_35px_rgba(0,0,0,0.14)] transition duration-200 hover:-translate-y-1 hover:border-cyan-400/30"
+              className="flex min-h-24 min-w-0 flex-col items-center justify-center rounded-lg border border-slate-200 bg-white/90 p-4 text-center shadow-[0_18px_35px_rgba(15,23,42,0.08)] transition duration-200 hover:-translate-y-1 hover:border-cyan-500/30 dark:border-white/5 dark:bg-[#061524]/80 dark:shadow-[0_18px_35px_rgba(0,0,0,0.14)] dark:hover:border-cyan-400/30 sm:min-h-28"
             >
               <div
-                className={`flex h-12 items-center justify-center text-4xl font-black leading-none ${skill.color}`}
+                className={`flex h-11 items-center justify-center text-3xl font-black leading-none sm:h-12 sm:text-4xl ${skill.color}`}
               >
                 {skill.logo}
               </div>
-              <h3 className="mt-3 text-sm font-bold text-slate-200">
+              <h3 className="mt-3 max-w-full break-words text-sm font-bold text-slate-700 dark:text-slate-200">
                 {skill.name}
               </h3>
             </article>

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { JobExperienceCard } from "~/components";
 
@@ -23,7 +23,7 @@ const jobs = [
   // Agrega nuevas experiencias aqui; el carrusel conserva el orden de esta lista.
   {
     logo: (
-      <span className="text-4xl font-black tracking-[-0.08em] text-white">
+      <span className="text-4xl font-black tracking-[-0.08em] text-slate-950 dark:text-white">
         KAVAK
       </span>
     ),
@@ -34,7 +34,7 @@ const jobs = [
   },
   {
     logo: (
-      <span className="flex items-center gap-3 text-3xl font-light tracking-[0.18em] text-white">
+      <span className="flex items-center gap-3 text-3xl font-light tracking-[0.18em] text-slate-950 dark:text-white">
         GENTERA
         <span className="grid size-9 grid-cols-2 overflow-hidden rounded-[0.35rem]">
           <span className="bg-lime-400" />
@@ -119,10 +119,10 @@ export const Jobs = () => {
   }, [emblaApi, onSelect]);
 
   return (
-    <section id="experiencia" className="text-white">
+    <section id="experiencia" className="text-slate-950 transition-colors duration-300 dark:text-white">
       <div className="mb-6 flex items-center gap-4 sm:mb-7">
         <span className="h-1 w-8 rounded-full bg-cyan-400 shadow-[0_0_14px_rgba(34,211,238,0.75)]" />
-        <h2 className="text-2xl font-extrabold tracking-normal text-white sm:text-3xl">
+        <h2 className="text-2xl font-extrabold tracking-normal text-slate-950 dark:text-white sm:text-3xl">
           Experiencia laboral
         </h2>
       </div>
@@ -145,7 +145,7 @@ export const Jobs = () => {
                   ) : null}
 
                   {index < jobs.length - 1 ? (
-                    <span className="pointer-events-none absolute -right-[1.9rem] top-1/2 z-20 hidden size-3 -translate-y-1/2 rounded-full border-2 border-[#04111f] bg-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.85)] xl:block" />
+                    <span className="pointer-events-none absolute -right-[1.9rem] top-1/2 z-20 hidden size-3 -translate-y-1/2 rounded-full border-2 border-white bg-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.85)] dark:border-[#04111f] xl:block" />
                   ) : null}
 
                   <JobExperienceCard {...job} />
@@ -158,7 +158,7 @@ export const Jobs = () => {
         {canScrollPrev ? (
           <button
             type="button"
-            className="absolute left-0 top-1/2 z-20 hidden size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/10 bg-slate-900/85 text-white shadow-[0_12px_30px_rgba(0,0,0,0.25)] transition hover:border-cyan-400/70 hover:text-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-300 md:grid"
+            className="absolute left-0 top-1/2 z-20 hidden size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-slate-200 bg-white/90 text-slate-900 shadow-[0_12px_30px_rgba(15,23,42,0.16)] transition hover:border-cyan-500 hover:text-cyan-700 focus:outline-none focus:ring-2 focus:ring-cyan-300 dark:border-white/10 dark:bg-slate-900/85 dark:text-white dark:shadow-[0_12px_30px_rgba(0,0,0,0.25)] dark:hover:border-cyan-400/70 dark:hover:text-cyan-300 md:grid"
             aria-label="Experiencia anterior"
             onClick={scrollPrev}
           >
@@ -180,7 +180,7 @@ export const Jobs = () => {
         {canScrollNext ? (
           <button
             type="button"
-            className="absolute right-0 top-1/2 z-20 hidden size-11 translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/10 bg-slate-900/85 text-white shadow-[0_12px_30px_rgba(0,0,0,0.25)] transition hover:border-cyan-400/70 hover:text-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-300 md:grid"
+            className="absolute right-0 top-1/2 z-20 hidden size-11 translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-slate-200 bg-white/90 text-slate-900 shadow-[0_12px_30px_rgba(15,23,42,0.16)] transition hover:border-cyan-500 hover:text-cyan-700 focus:outline-none focus:ring-2 focus:ring-cyan-300 dark:border-white/10 dark:bg-slate-900/85 dark:text-white dark:shadow-[0_12px_30px_rgba(0,0,0,0.25)] dark:hover:border-cyan-400/70 dark:hover:text-cyan-300 md:grid"
             aria-label="Experiencia siguiente"
             onClick={scrollNext}
           >
@@ -209,7 +209,7 @@ export const Jobs = () => {
               className={`size-3 rounded-full transition ${
                 selectedIndex === index
                   ? "bg-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.8)]"
-                  : "bg-slate-600/70 hover:bg-slate-400"
+                  : "bg-slate-300 hover:bg-slate-400 dark:bg-slate-600/70 dark:hover:bg-slate-400"
               }`}
               aria-label={`Ir al grupo de experiencia ${index + 1}`}
               onClick={() => scrollTo(index)}

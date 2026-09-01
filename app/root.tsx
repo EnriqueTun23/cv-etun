@@ -23,12 +23,35 @@ export const links: Route.LinksFunction = () => [
   },
 ];
 
+const themeScript = `
+(() => {
+  let savedTheme = null;
+
+  try {
+    savedTheme = localStorage.getItem("theme");
+  } catch (_) {}
+
+  const theme =
+    savedTheme === "dark" || savedTheme === "light"
+      ? savedTheme
+      : window.matchMedia?.("(prefers-color-scheme: dark)")?.matches
+        ? "dark"
+        : "light";
+
+  document.documentElement.classList.toggle("dark", theme === "dark");
+  document.documentElement.classList.toggle("light", theme === "light");
+  document.documentElement.dataset.theme = theme;
+  document.documentElement.style.colorScheme = theme;
+})();
+`;
+
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <Meta />
         <Links />
       </head>

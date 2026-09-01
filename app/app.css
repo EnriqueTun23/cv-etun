@@ -1,5 +1,85 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --app-bg: #f8fafc;
+  --scroll-track: rgba(226, 232, 240, 0.95);
+  --scroll-thumb: linear-gradient(90deg, #0284c7, #22d3ee);
+  --hero-overlay: linear-gradient(
+    90deg,
+    rgba(248, 250, 252, 0.98) 0%,
+    rgba(248, 250, 252, 0.9) 42%,
+    rgba(224, 242, 254, 0.72) 100%
+  );
+  --section-overlay: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(240, 249, 255, 0.95) 54%,
+    rgba(224, 242, 254, 0.92) 100%
+  );
+}
+
+html.dark {
+  --app-bg: #020813;
+  --scroll-track: rgba(4, 17, 31, 0.9);
+  --hero-overlay: linear-gradient(
+    90deg,
+    rgba(2, 8, 19, 0.99) 0%,
+    rgba(2, 8, 19, 0.94) 42%,
+    rgba(2, 8, 19, 0.76) 100%
+  );
+  --section-overlay: linear-gradient(
+    135deg,
+    rgba(4, 17, 31, 0.96) 0%,
+    rgba(2, 8, 19, 0.94) 54%,
+    rgba(3, 22, 39, 0.92) 100%
+  );
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+  background: var(--app-bg);
+  scrollbar-color: rgba(34, 211, 238, 0.72) var(--scroll-track);
+  scrollbar-width: thin;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+* {
+  scrollbar-color: rgba(34, 211, 238, 0.72) var(--scroll-track);
+  scrollbar-width: thin;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  border-radius: 999px;
+  background: var(--scroll-track);
+}
+
+*::-webkit-scrollbar-thumb {
+  border: 2px solid var(--scroll-track);
+  border-radius: 999px;
+  background: var(--scroll-thumb);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(90deg, #0ea5e9, #67e8f9);
+}
+
+*::-webkit-scrollbar-button {
+  display: none;
+}
+
+*::-webkit-scrollbar-corner {
+  background: var(--scroll-track);
+}
+
 .embla__viewport {
   overflow: hidden;
 }

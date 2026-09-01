@@ -1,4 +1,6 @@
-import { type MouseEvent, useState } from "react";
+import { type MouseEvent, useEffect, useState } from "react";
+
+type Theme = "dark" | "light";
 
 const navItems = [
   { label: "Inicio", href: "#inicio" },
@@ -10,20 +12,47 @@ const navItems = [
   { label: "Contacto", href: "#contacto" },
 ];
 
+const getInitialTheme = (): Theme => {
+  if (typeof window === "undefined") return "dark";
+
+  let savedTheme: string | null = null;
+
+  try {
+    savedTheme = window.localStorage.getItem("theme");
+  } catch {
+    savedTheme = null;
+  }
+
+  if (savedTheme === "dark" || savedTheme === "light") {
+    return savedTheme;
+  }
+
+  return window.matchMedia?.("(prefers-color-scheme: dark)")?.matches
+    ? "dark"
+    : "light";
+};
+
 export const NavBar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isDarkMode, setIsDarkMode] = useState(true);
+  const [theme, setTheme] = useState<Theme>(getInitialTheme);
+  const isDarkMode = theme === "dark";
+
+  useEffect(() => {
+    const root = document.documentElement;
+
+    root.classList.toggle("dark", isDarkMode);
+    root.classList.toggle("light", !isDarkMode);
+    root.dataset.theme = theme;
+    root.style.colorScheme = theme;
+    try {
+      window.localStorage.setItem("theme", theme);
+    } catch {
+      // The visual theme still works if storage is unavailable.
+    }
+  }, [isDarkMode, theme]);
 
   const handleThemeToggle = () => {
-    setIsDarkMode((currentMode) => {
-      const nextMode = !currentMode;
-
-      if (typeof document !== "undefined") {
-        document.documentElement.classList.toggle("dark", nextMode);
-      }
-
-      return nextMode;
-    });
+    setTheme((currentTheme) => (currentTheme === "dark" ? "light" : "dark"));
   };
 
   const handleNavClick = (
@@ -54,7 +83,7 @@ export const NavBar = () => {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-white/5 bg-[#020813]/95 shadow-[0_8px_30px_rgba(0,0,0,0.35)] backdrop-blur-xl">
+    <header className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/95 shadow-[0_8px_30px_rgba(15,23,42,0.08)] backdrop-blur-xl transition-colors duration-300 dark:border-white/5 dark:bg-[#020813]/95 dark:shadow-[0_8px_30px_rgba(0,0,0,0.35)]">
       <nav
         className="mx-auto flex h-20 w-full max-w-7xl items-center justify-between px-5 sm:px-8 lg:h-24 lg:px-12"
         aria-label="Navegación principal"
@@ -65,10 +94,10 @@ export const NavBar = () => {
           aria-label="Ir al inicio"
           onClick={(event) => handleNavClick(event, "#inicio")}
         >
-          <span className="text-[2rem] leading-none text-cyan-400 drop-shadow-[0_0_10px_rgba(34,211,238,0.55)] sm:text-[2.4rem]">
+          <span className="text-[2rem] leading-none text-cyan-500 drop-shadow-[0_0_10px_rgba(34,211,238,0.45)] sm:text-[2.4rem]">
             E
           </span>
-          <span className="-ml-1 text-[2rem] leading-none text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.25)] transition-colors group-hover:text-cyan-100 sm:text-[2.4rem]">
+          <span className="-ml-1 text-[2rem] leading-none text-slate-950 transition-colors group-hover:text-cyan-700 dark:text-white dark:drop-shadow-[0_0_10px_rgba(255,255,255,0.25)] dark:group-hover:text-cyan-100 sm:text-[2.4rem]">
             T
           </span>
         </a>
@@ -78,8 +107,10 @@ export const NavBar = () => {
             <li key={item.href}>
               <a
                 href={item.href}
-                className={`relative block py-3 text-sm font-semibold text-white/90 transition-colors duration-200 hover:text-cyan-400 xl:text-base ${
-                  index === 0 ? "text-cyan-400" : ""
+                className={`relative block py-3 text-sm font-semibold transition-colors duration-200 hover:text-cyan-600 dark:hover:text-cyan-400 xl:text-base ${
+                  index === 0
+                    ? "text-cyan-500 dark:text-cyan-400"
+                    : "text-slate-700 dark:text-white/90"
                 }`}
                 onClick={(event) => handleNavClick(event, item.href)}
               >
@@ -97,8 +128,11 @@ export const NavBar = () => {
         <div className="flex items-center gap-3">
           <button
             type="button"
-            className="grid size-11 place-items-center rounded-lg border border-white/15 bg-white/[0.03] text-white shadow-[0_0_18px_rgba(255,255,255,0.04)] transition duration-200 hover:border-cyan-400/70 hover:text-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/70 sm:size-12"
-            aria-label={isDarkMode ? "Activar modo claro" : "Activar modo oscuro"}
+            className="grid size-11 place-items-center rounded-lg border border-slate-300 bg-white/85 text-slate-900 shadow-[0_10px_22px_rgba(15,23,42,0.08)] transition duration-200 hover:border-cyan-500 hover:text-cyan-600 focus:outline-none focus:ring-2 focus:ring-cyan-400/70 dark:border-white/15 dark:bg-white/[0.03] dark:text-white dark:shadow-[0_0_18px_rgba(255,255,255,0.04)] dark:hover:border-cyan-400/70 dark:hover:text-cyan-400 sm:size-12"
+            aria-label={
+              isDarkMode ? "Activar modo claro" : "Activar modo oscuro"
+            }
+            aria-pressed={!isDarkMode}
             onClick={handleThemeToggle}
           >
             {isDarkMode ? (
@@ -133,7 +167,7 @@ export const NavBar = () => {
 
           <button
             type="button"
-            className="grid size-11 place-items-center rounded-lg border border-white/15 bg-white/[0.03] text-white transition duration-200 hover:border-cyan-400/70 hover:text-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/70 lg:hidden"
+            className="grid size-11 place-items-center rounded-lg border border-slate-300 bg-white/85 text-slate-900 transition duration-200 hover:border-cyan-500 hover:text-cyan-600 focus:outline-none focus:ring-2 focus:ring-cyan-400/70 dark:border-white/15 dark:bg-white/[0.03] dark:text-white dark:hover:border-cyan-400/70 dark:hover:text-cyan-400 lg:hidden"
             aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={isMenuOpen}
             aria-controls="mobile-navigation"
@@ -172,17 +206,21 @@ export const NavBar = () => {
 
       <div
         id="mobile-navigation"
-        className={`overflow-hidden border-t border-white/10 bg-[#020813]/98 px-5 transition-[max-height,opacity] duration-300 lg:hidden ${
-          isMenuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+        className={`overscroll-contain border-t border-slate-200 bg-white/98 px-5 shadow-[0_16px_32px_rgba(15,23,42,0.12)] transition-[max-height,opacity] duration-300 dark:border-white/10 dark:bg-[#020813]/98 dark:shadow-none lg:hidden ${
+          isMenuOpen
+            ? "max-h-[calc(100svh-5rem)] overflow-y-auto opacity-100"
+            : "max-h-0 overflow-hidden opacity-0"
         }`}
       >
-        <ul className="mx-auto flex max-w-7xl flex-col py-4">
+        <ul className="mx-auto flex max-w-7xl flex-col py-4 pb-6">
           {navItems.map((item, index) => (
             <li key={item.href}>
               <a
                 href={item.href}
-                className={`flex items-center justify-between border-b border-white/5 py-4 text-base font-semibold text-white/90 transition-colors hover:text-cyan-400 ${
-                  index === 0 ? "text-cyan-400" : ""
+                className={`flex items-center justify-between border-b border-slate-200 py-4 text-base font-semibold transition-colors hover:text-cyan-600 dark:border-white/5 dark:hover:text-cyan-400 ${
+                  index === 0
+                    ? "text-cyan-500 dark:text-cyan-400"
+                    : "text-slate-800 dark:text-white/90"
                 }`}
                 onClick={(event) => handleNavClick(event, item.href)}
               >
