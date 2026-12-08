@@ -32,9 +32,13 @@ const getInitialTheme = (): Theme => {
     : "light";
 };
 
+const getHeaderHeight = () =>
+  document.querySelector<HTMLElement>("header nav")?.offsetHeight ?? 0;
+
 export const NavBar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
+  const [activeHref, setActiveHref] = useState(navItems[0].href);
   const isDarkMode = theme === "dark";
 
   useEffect(() => {
@@ -50,6 +54,50 @@ export const NavBar = () => {
       // The visual theme still works if storage is unavailable.
     }
   }, [isDarkMode, theme]);
+
+  useEffect(() => {
+    let frame = 0;
+
+    const updateActiveSection = () => {
+      frame = 0;
+
+      const offset = getHeaderHeight() + 96;
+      let nextActiveHref = navItems[0].href;
+
+      for (const item of navItems) {
+        const section = document.querySelector<HTMLElement>(item.href);
+
+        if (!section) continue;
+
+        if (section.getBoundingClientRect().top <= offset) {
+          nextActiveHref = item.href;
+        } else {
+          break;
+        }
+      }
+
+      setActiveHref((currentHref) =>
+        currentHref === nextActiveHref ? currentHref : nextActiveHref,
+      );
+    };
+
+    const handleScroll = () => {
+      if (frame) return;
+
+      frame = window.requestAnimationFrame(updateActiveSection);
+    };
+
+    updateActiveSection();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
 
   const handleThemeToggle = () => {
     setTheme((currentTheme) => (currentTheme === "dark" ? "light" : "dark"));
@@ -68,11 +116,10 @@ export const NavBar = () => {
 
     event.preventDefault();
     setIsMenuOpen(false);
+    setActiveHref(href);
 
-    const headerHeight =
-      document.querySelector<HTMLElement>("header")?.offsetHeight ?? 0;
     const top =
-      target.getBoundingClientRect().top + window.scrollY - headerHeight;
+      target.getBoundingClientRect().top + window.scrollY - getHeaderHeight();
 
     window.scrollTo({
       top: Math.max(top, 0),
@@ -83,52 +130,74 @@ export const NavBar = () => {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/95 shadow-[0_8px_30px_rgba(15,23,42,0.08)] backdrop-blur-xl transition-colors duration-300 dark:border-white/5 dark:bg-[#020813]/95 dark:shadow-[0_8px_30px_rgba(0,0,0,0.35)]">
+    <header className="sticky top-0 z-50 w-full border-b border-slate-200/80 bg-white/90 shadow-[0_18px_40px_-30px_rgba(15,23,42,0.45)] backdrop-blur-2xl transition-colors duration-300 dark:border-[#12314c]/80 dark:bg-[#030a16]/95 dark:shadow-[0_24px_60px_-32px_rgba(0,0,0,0.95)]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 dark:hidden"
+      >
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(248,250,252,0.92))]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_8%_150%,rgba(186,230,253,0.38),transparent_56%)]" />
+      </div>
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 hidden dark:block"
+      >
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(3,9,20,0.99),rgba(4,14,29,0.94))]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_10%_170%,rgba(88,78,232,0.24),transparent_52%),radial-gradient(ellipse_at_58%_190%,rgba(14,165,233,0.15),transparent_56%)]" />
+      </div>
+
       <nav
-        className="mx-auto flex h-20 w-full max-w-7xl items-center justify-between px-5 sm:px-8 lg:h-24 lg:px-12"
+        className="relative z-10 mx-auto flex h-20 w-full max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:h-24 lg:px-10"
         aria-label="Navegación principal"
       >
         <a
           href="#inicio"
-          className="group flex items-center font-black italic tracking-normal"
+          className="group flex shrink-0 items-center font-black italic leading-none"
           aria-label="Ir al inicio"
           onClick={(event) => handleNavClick(event, "#inicio")}
         >
-          <span className="text-[2rem] leading-none text-cyan-500 drop-shadow-[0_0_10px_rgba(34,211,238,0.45)] sm:text-[2.4rem]">
+          <span className="text-[2rem] leading-none text-slate-950 transition-colors duration-200 group-hover:text-slate-700 dark:text-white dark:drop-shadow-[0_0_16px_rgba(255,255,255,0.16)] dark:group-hover:text-cyan-50 sm:text-[2.35rem] lg:text-[2.5rem]">
             E
           </span>
-          <span className="-ml-1 text-[2rem] leading-none text-slate-950 transition-colors group-hover:text-cyan-700 dark:text-white dark:drop-shadow-[0_0_10px_rgba(255,255,255,0.25)] dark:group-hover:text-cyan-100 sm:text-[2.4rem]">
+          <span className="-ml-1 text-[2rem] leading-none text-cyan-500 drop-shadow-[0_0_12px_rgba(6,182,212,0.25)] transition-colors duration-200 group-hover:text-cyan-600 dark:text-cyan-400 dark:drop-shadow-[0_0_16px_rgba(34,211,238,0.6)] dark:group-hover:text-cyan-300 sm:text-[2.35rem] lg:text-[2.5rem]">
             T
           </span>
         </a>
 
-        <ul className="hidden items-center gap-7 lg:flex xl:gap-10">
-          {navItems.map((item, index) => (
-            <li key={item.href}>
-              <a
-                href={item.href}
-                className={`relative block py-3 text-sm font-semibold transition-colors duration-200 hover:text-cyan-600 dark:hover:text-cyan-400 xl:text-base ${
-                  index === 0
-                    ? "text-cyan-500 dark:text-cyan-400"
-                    : "text-slate-700 dark:text-white/90"
-                }`}
-                onClick={(event) => handleNavClick(event, item.href)}
-              >
-                {item.label}
-                <span
-                  className={`absolute inset-x-0 -bottom-0.5 mx-auto h-0.5 rounded-full bg-cyan-400 transition-all duration-200 ${
-                    index === 0 ? "w-full" : "w-0"
+        <ul className="hidden h-full items-center gap-8 lg:flex xl:gap-10">
+          {navItems.map((item) => {
+            const isActive = activeHref === item.href;
+
+            return (
+              <li key={item.href} className="h-full">
+                <a
+                  href={item.href}
+                  className={`relative flex h-full items-center whitespace-nowrap text-[0.9375rem] font-semibold tracking-[0.005em] transition-colors duration-200 xl:text-base ${
+                    isActive
+                      ? "text-cyan-500 dark:text-cyan-400 dark:drop-shadow-[0_0_10px_rgba(34,211,238,0.32)]"
+                      : "text-slate-700 hover:text-cyan-600 dark:text-slate-300/90 dark:hover:text-white"
                   }`}
-                />
-              </a>
-            </li>
-          ))}
+                  aria-current={isActive ? "location" : undefined}
+                  onClick={(event) => handleNavClick(event, item.href)}
+                >
+                  {item.label}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute bottom-4 left-1/2 h-[2px] -translate-x-1/2 rounded-full bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.55)] transition-all duration-300 ${
+                      isActive ? "w-full opacity-100" : "w-0 opacity-0"
+                    }`}
+                  />
+                </a>
+              </li>
+            );
+          })}
         </ul>
 
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2.5">
           <button
             type="button"
-            className="grid size-11 place-items-center rounded-lg border border-slate-300 bg-white/85 text-slate-900 shadow-[0_10px_22px_rgba(15,23,42,0.08)] transition duration-200 hover:border-cyan-500 hover:text-cyan-600 focus:outline-none focus:ring-2 focus:ring-cyan-400/70 dark:border-white/15 dark:bg-white/[0.03] dark:text-white dark:shadow-[0_0_18px_rgba(255,255,255,0.04)] dark:hover:border-cyan-400/70 dark:hover:text-cyan-400 sm:size-12"
+            className="grid size-10 place-items-center rounded-md border border-slate-300 bg-white/80 text-slate-900 shadow-sm transition duration-200 hover:border-cyan-500 hover:text-cyan-600 focus:outline-none focus:ring-2 focus:ring-cyan-400/70 dark:border-cyan-300/25 dark:bg-[#071626]/80 dark:text-slate-100 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] dark:hover:border-cyan-300/60 dark:hover:text-cyan-300"
             aria-label={
               isDarkMode ? "Activar modo claro" : "Activar modo oscuro"
             }
@@ -138,11 +207,11 @@ export const NavBar = () => {
             {isDarkMode ? (
               <svg
                 aria-hidden="true"
-                className="size-5"
+                className="size-[18px]"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="1.8"
+                strokeWidth="1.7"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               >
@@ -151,11 +220,11 @@ export const NavBar = () => {
             ) : (
               <svg
                 aria-hidden="true"
-                className="size-5"
+                className="size-[18px]"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="1.8"
+                strokeWidth="1.7"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               >
@@ -167,7 +236,7 @@ export const NavBar = () => {
 
           <button
             type="button"
-            className="grid size-11 place-items-center rounded-lg border border-slate-300 bg-white/85 text-slate-900 transition duration-200 hover:border-cyan-500 hover:text-cyan-600 focus:outline-none focus:ring-2 focus:ring-cyan-400/70 dark:border-white/15 dark:bg-white/[0.03] dark:text-white dark:hover:border-cyan-400/70 dark:hover:text-cyan-400 lg:hidden"
+            className="grid size-10 place-items-center rounded-md border border-slate-300 bg-white/80 text-slate-900 transition duration-200 hover:border-cyan-500 hover:text-cyan-600 focus:outline-none focus:ring-2 focus:ring-cyan-400/70 dark:border-cyan-300/25 dark:bg-[#071626]/80 dark:text-slate-100 dark:hover:border-cyan-300/60 dark:hover:text-cyan-300 lg:hidden"
             aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={isMenuOpen}
             aria-controls="mobile-navigation"
@@ -180,7 +249,7 @@ export const NavBar = () => {
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="1.8"
+                strokeWidth="1.7"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               >
@@ -193,7 +262,7 @@ export const NavBar = () => {
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="1.8"
+                strokeWidth="1.7"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               >
@@ -206,33 +275,39 @@ export const NavBar = () => {
 
       <div
         id="mobile-navigation"
-        className={`overscroll-contain border-t border-slate-200 bg-white/98 px-5 shadow-[0_16px_32px_rgba(15,23,42,0.12)] transition-[max-height,opacity] duration-300 dark:border-white/10 dark:bg-[#020813]/98 dark:shadow-none lg:hidden ${
+        className={`relative z-10 overscroll-contain border-t border-slate-200 bg-white/98 px-5 shadow-[0_16px_32px_rgba(15,23,42,0.12)] transition-[max-height,opacity] duration-300 dark:border-[#12314c]/70 dark:bg-[#030a16]/98 dark:shadow-none lg:hidden ${
           isMenuOpen
             ? "max-h-[calc(100svh-5rem)] overflow-y-auto opacity-100"
             : "max-h-0 overflow-hidden opacity-0"
         }`}
       >
-        <ul className="mx-auto flex max-w-7xl flex-col py-4 pb-6">
-          {navItems.map((item, index) => (
-            <li key={item.href}>
-              <a
-                href={item.href}
-                className={`flex items-center justify-between border-b border-slate-200 py-4 text-base font-semibold transition-colors hover:text-cyan-600 dark:border-white/5 dark:hover:text-cyan-400 ${
-                  index === 0
-                    ? "text-cyan-500 dark:text-cyan-400"
-                    : "text-slate-800 dark:text-white/90"
-                }`}
-                onClick={(event) => handleNavClick(event, item.href)}
-              >
-                {item.label}
-                <span
-                  className={`h-1.5 w-1.5 rounded-full bg-cyan-400 ${
-                    index === 0 ? "opacity-100" : "opacity-0"
+        <ul className="mx-auto flex max-w-[1440px] flex-col py-4 pb-6">
+          {navItems.map((item) => {
+            const isActive = activeHref === item.href;
+
+            return (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  className={`flex items-center justify-between border-b border-slate-200 py-4 text-base font-semibold transition-colors hover:text-cyan-600 dark:border-white/[0.06] dark:hover:text-cyan-300 ${
+                    isActive
+                      ? "text-cyan-500 dark:text-cyan-400"
+                      : "text-slate-800 dark:text-slate-300/90"
                   }`}
-                />
-              </a>
-            </li>
-          ))}
+                  aria-current={isActive ? "location" : undefined}
+                  onClick={(event) => handleNavClick(event, item.href)}
+                >
+                  {item.label}
+                  <span
+                    aria-hidden="true"
+                    className={`h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.6)] transition-opacity duration-200 ${
+                      isActive ? "opacity-100" : "opacity-0"
+                    }`}
+                  />
+                </a>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </header>
