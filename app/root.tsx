@@ -34,9 +34,7 @@ const themeScript = `
   const theme =
     savedTheme === "dark" || savedTheme === "light"
       ? savedTheme
-      : window.matchMedia?.("(prefers-color-scheme: dark)")?.matches
-        ? "dark"
-        : "light";
+      : "dark";
 
   document.documentElement.classList.toggle("dark", theme === "dark");
   document.documentElement.classList.toggle("light", theme === "light");
@@ -47,7 +45,7 @@ const themeScript = `
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="es" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
