@@ -1,13 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useMotionPreference } from "~/components/motion/useMotionPreference";
 import useEmblaCarousel from "embla-carousel-react";
 import { CardProjects } from "~/components/CardProjects";
+import { staggerDelay } from "~/components/motion/settings";
 import { Icon, Reveal, SectionHeading } from "~/components/PortfolioUI";
 import { destinations, projects } from "~/data/portfolio";
 
 export function Projects() {
-  const reduced = useReducedMotion();
+  const reduced = useMotionPreference();
   const [emblaRef, api] = useEmblaCarousel({
     align: "start",
     slidesToScroll: "auto",
@@ -62,16 +64,20 @@ export function Projects() {
           Ver todos los proyectos <Icon name="arrow" />
         </button>
       </Reveal>
-      <Reveal className="project-carousel">
+      <div className="project-carousel">
         <div className="embla__viewport" ref={emblaRef}>
           <div className="embla__container">
-            {projects.map((project) => (
-              <div className="embla__slide" key={project.title}>
+            {projects.map((project, index) => (
+              <Reveal
+                className="embla__slide"
+                key={project.title}
+                delay={staggerDelay(index)}
+              >
                 <CardProjects
                   {...project}
                   href={destinations.projects[project.title]}
                 />
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -105,7 +111,7 @@ export function Projects() {
             />
           ))}
         </div>
-      </Reveal>
+      </div>
       {open &&
         createPortal(
           <dialog
@@ -130,7 +136,7 @@ export function Projects() {
             <motion.div
               initial={reduced ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.25 }}
+              transition={{ duration: reduced ? 0 : 0.25 }}
             >
               <div className="dialog-heading">
                 <h2 id="all-projects-title">Todos los proyectos</h2>
@@ -145,12 +151,13 @@ export function Projects() {
                 </button>
               </div>
               <div className="all-projects-grid">
-                {projects.map((project) => (
-                  <CardProjects
-                    key={project.title}
-                    {...project}
-                    href={destinations.projects[project.title]}
-                  />
+                {projects.map((project, index) => (
+                  <Reveal key={project.title} delay={staggerDelay(index)}>
+                    <CardProjects
+                      {...project}
+                      href={destinations.projects[project.title]}
+                    />
+                  </Reveal>
                 ))}
               </div>
             </motion.div>

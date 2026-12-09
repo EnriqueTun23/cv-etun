@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { useAutoAnimate } from "@formkit/auto-animate/react";
-import { useReducedMotion } from "motion/react";
+import { useRef, useState, type KeyboardEvent } from "react";
+import { useAnimatedList } from "~/components/motion/useAnimatedList";
 import { education, skillCategories, skillsByCategory } from "~/data/portfolio";
 import {
   Icon,
@@ -12,10 +11,8 @@ import {
 export function Skills() {
   const [active, setActive] =
     useState<(typeof skillCategories)[number]>("Frontend");
-  const [grid, enable] = useAutoAnimate<HTMLDivElement>({ duration: 250 });
-  const reduced = useReducedMotion();
+  const grid = useAnimatedList<HTMLDivElement>();
   const tabs = useRef<HTMLDivElement>(null);
-  useEffect(() => enable(!reduced), [enable, reduced]);
   const navigate = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     let next = index;
     if (event.key === "ArrowRight") next = (index + 1) % skillCategories.length;

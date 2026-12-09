@@ -1,4 +1,5 @@
 import { JobExperienceCard } from "~/components/JobExperienceCard";
+import { staggerDelay } from "~/components/motion/settings";
 import { Reveal, SectionHeading } from "~/components/PortfolioUI";
 import { jobs } from "~/data/portfolio";
 export function Jobs() {
@@ -16,7 +17,7 @@ export function Jobs() {
           <Reveal
             key={job.dates}
             className="timeline-item"
-            delay={index * 0.08}
+            delay={staggerDelay(index)}
           >
             <JobExperienceCard {...job} />
           </Reveal>

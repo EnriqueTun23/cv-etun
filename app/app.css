@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./section-transitions.css";
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
@@ -812,7 +813,7 @@ html.light .scene-glow {
   border-radius: 13px;
 }
 .embla__slide:nth-child(3n + 2) .project-card,
-.all-projects-grid .project-card:nth-child(3n + 2) {
+.all-projects-grid > :nth-child(3n + 2) .project-card {
   background: linear-gradient(
     120deg,
     rgb(0 31 49 / 0.95),
@@ -1343,10 +1344,10 @@ html.light .gradient-text {
 @keyframes halo-pulse {
   0%,
   100% {
-    filter: brightness(1);
+    transform: scale(1);
   }
   50% {
-    filter: brightness(1.25);
+    transform: scale(1.025);
   }
 }
 
@@ -2199,7 +2200,14 @@ html.light .gradient-text {
     height: 12px;
   }
 }
+.scroll-reveal:focus-within {
+  opacity: 1 !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .scroll-reveal {
+    opacity: 1 !important;
+  }
   html {
     /* ScrollTrigger can restore an inline smooth value after a refresh. */
     scroll-behavior: auto !important;

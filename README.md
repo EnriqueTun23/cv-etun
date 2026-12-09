@@ -28,6 +28,8 @@ Configura los enlaces reales en `destinations`: `github`, `linkedin`, `email` (c
 
 `ParallaxBackground` usa GSAP/ScrollTrigger para las capas decorativas; Motion controla entradas e interacciones, y Auto Animate las transiciones de habilidades. Se respeta `prefers-reduced-motion`. El tema predeterminado es oscuro y la elección del visitante se guarda en `localStorage`.
 
+Entre apartados, `SectionTransition` aporta cinco interludios distintos (portal, código, trayectoria, capas y pulso) vinculados al desplazamiento con Motion. Son decorativos y permanecen estáticos cuando el visitante prefiere movimiento reducido.
+
 Comprueba los cambios con `npm run typecheck` y `npm run build`.
 
 ## Docker

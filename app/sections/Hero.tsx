@@ -1,14 +1,15 @@
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useMotionPreference } from "~/components/motion/useMotionPreference";
 import heroImage from "~/assets/images/hero/kike2.png";
 import { destinations } from "~/data/portfolio";
 import { Destination, Icon } from "~/components/PortfolioUI";
 
 export function Hero() {
-  const reduced = useReducedMotion();
+  const reduced = useMotionPreference();
   const entrance = (delay: number) => ({
     initial: false as const,
-    animate: reduced ? undefined : { opacity: [0, 1], y: [18, 0] },
-    transition: { duration: 0.75, delay },
+    animate: reduced ? { opacity: 1, y: 0 } : { opacity: [0, 1], y: [18, 0] },
+    transition: { duration: reduced ? 0 : 0.75, delay: reduced ? 0 : delay },
   });
   return (
     <section id="inicio" className="hero">
