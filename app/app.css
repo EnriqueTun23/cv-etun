@@ -296,98 +296,6 @@ section[id] {
   top: 12px;
 }
 
-/* Continuous scenery. Only decorative layers are transformed by GSAP. */
-.parallax-background {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  overflow: hidden;
-}
-.parallax-scene {
-  position: absolute;
-  left: 0;
-  right: 0;
-  overflow: hidden;
-  mask-image: linear-gradient(transparent, black 16%, black 76%, transparent);
-}
-.scene-0 {
-  top: -5%;
-  height: 39%;
-  mask-image: linear-gradient(black 70%, transparent);
-}
-.scene-1 {
-  top: 26%;
-  height: 39%;
-}
-.scene-2 {
-  top: 56%;
-  height: 34%;
-}
-.scene-3 {
-  bottom: -6%;
-  height: 31%;
-}
-.scene-image {
-  position: absolute;
-  inset: -100px -3%;
-  background-size: cover;
-  background-position: center;
-  opacity: 0.63;
-}
-.scene-1 .scene-image {
-  opacity: 0.21;
-  background-position: center right;
-}
-.scene-2 .scene-image {
-  opacity: 0.16;
-}
-.scene-3 .scene-image {
-  opacity: 0.8;
-}
-.scene-glow {
-  position: absolute;
-  width: 50%;
-  height: 75%;
-  right: -25%;
-  top: 20%;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, rgb(63 35 160 / 0.42), transparent 68%);
-}
-.scene-dots {
-  position: absolute;
-  width: 85px;
-  height: 100px;
-  left: 0;
-  top: 55%;
-  opacity: 0.38;
-  background: radial-gradient(circle, #00b9ed 1px, transparent 1.5px) 0 0 / 11px
-    11px;
-  mask-image: linear-gradient(black, transparent);
-}
-.scene-symbol {
-  position: absolute;
-  left: 3.5%;
-  top: 36%;
-  color: #a35bff;
-  font: 24px monospace;
-  text-shadow: 0 0 16px #a35bff;
-  opacity: 0.55;
-}
-.scene-1 .scene-symbol {
-  left: auto;
-  right: 4%;
-}
-.scene-2 .scene-symbol {
-  display: none;
-}
-html.light .scene-image {
-  opacity: 0.075;
-}
-html.light .scene-glow {
-  opacity: 0.25;
-}
-
 /* Header and introduction. */
 .site-header {
   position: sticky;
@@ -2200,31 +2108,6 @@ html.light .gradient-text {
   }
   .dialog-heading h2 {
     font-size: 18px;
-  }
-  .scene-0 {
-    height: 22%;
-  }
-  .scene-1 {
-    top: 18%;
-    height: 37%;
-  }
-  .scene-2 {
-    top: 53%;
-    height: 36%;
-  }
-  .scene-3 {
-    height: 22%;
-    bottom: -3%;
-  }
-  .scene-image {
-    inset: -45px -10%;
-  }
-  .scene-symbol {
-    display: none;
-  }
-  .scene-dots {
-    width: 40px;
-    opacity: 0.2;
   }
 }
 @media (min-width: 600px) and (max-width: 899px) {

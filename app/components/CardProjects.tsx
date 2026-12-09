@@ -1,4 +1,6 @@
 import { Destination, Icon, TechIcon } from "./PortfolioUI";
+import { motion } from "motion/react";
+import { useMotionPreference } from "./motion/useMotionPreference";
 
 export type CardProjectsProps = {
   img: string;
@@ -16,8 +18,9 @@ export function CardProjects({
   platform,
   href,
 }: CardProjectsProps) {
+  const reduced = useMotionPreference();
   return (
-    <article className="project-card glass-panel">
+    <motion.article className="project-card glass-panel" whileHover={reduced ? undefined : { y: -6 }} transition={{ duration: 0.25 }}>
       <div className="project-image">
         <img
           src={img}
@@ -50,6 +53,6 @@ export function CardProjects({
           </Destination>
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 }

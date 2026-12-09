@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { motion } from "motion/react";
+import { useMotionPreference } from "./motion/useMotionPreference";
 import { Icon } from "./PortfolioUI";
 
 const navItems = [
@@ -11,6 +13,7 @@ const navItems = [
   { label: "Contacto", id: "contacto" },
 ];
 export function NavBar() {
+  const reduced = useMotionPreference();
   const [theme, setTheme] = useState("dark");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("inicio");
@@ -100,7 +103,7 @@ export function NavBar() {
   };
   return (
     <header
-      className={`site-header ${scrolled ? "header-scrolled" : ""}`}
+      className={`site-header sticky top-0 backdrop-blur-md ${scrolled ? "header-scrolled" : ""}`}
       onKeyDown={(event) => {
         if (event.key === "Escape" && open) {
           setOpen(false);
@@ -134,6 +137,14 @@ export function NavBar() {
               }}
             >
               {item.label}
+              {active === item.id && (
+                <motion.span
+                  layoutId="nav-active-indicator"
+                  className="nav-active-indicator"
+                  transition={{ duration: reduced ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] }}
+                  aria-hidden="true"
+                />
+              )}
             </a>
           ))}
         </div>

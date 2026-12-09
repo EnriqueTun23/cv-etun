@@ -1,7 +1,7 @@
 import { MotionConfig } from "motion/react";
 import { NavBar } from "~/components/NavBar";
 import { NoticeProvider } from "~/components/PortfolioUI";
-import { ParallaxBackground } from "~/components/ParallaxBackground";
+import { BackgroundCanvas } from "~/components/background/BackgroundCanvas";
 import { SectionTransition } from "~/components/SectionTransition";
 import { About, Contact, Hero, Jobs, Projects, Skills } from "~/sections";
 
@@ -10,7 +10,7 @@ export function LandingPage() {
     <MotionConfig reducedMotion="user">
       <NoticeProvider>
         <div className="portfolio-shell">
-          <ParallaxBackground />
+          <BackgroundCanvas />
           <a href="#main-content" className="skip-link">
             Saltar al contenido
           </a>

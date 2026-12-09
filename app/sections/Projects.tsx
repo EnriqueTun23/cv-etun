@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { motion } from "motion/react";
 import { useMotionPreference } from "~/components/motion/useMotionPreference";
 import useEmblaCarousel from "embla-carousel-react";
+import { WheelGesturesPlugin } from "embla-carousel-wheel-gestures";
 import { CardProjects } from "~/components/CardProjects";
 import { staggerDelay } from "~/components/motion/settings";
 import { Icon, Reveal, SectionHeading } from "~/components/PortfolioUI";
@@ -14,7 +15,7 @@ export function Projects() {
     align: "start",
     slidesToScroll: "auto",
     duration: reduced ? 0 : 25,
-  });
+  }, [WheelGesturesPlugin({ forceWheelAxis: "x" })]);
   const [snap, setSnap] = useState(0);
   const [snaps, setSnaps] = useState<number[]>([]);
   const [canPrev, setCanPrev] = useState(false);

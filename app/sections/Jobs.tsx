@@ -1,6 +1,6 @@
 import { JobExperienceCard } from "~/components/JobExperienceCard";
-import { staggerDelay } from "~/components/motion/settings";
 import { Reveal, SectionHeading } from "~/components/PortfolioUI";
+import { ScrollReveal, ScrollRevealItem } from "~/components/motion/ScrollReveal";
 import { jobs } from "~/data/portfolio";
 export function Jobs() {
   return (
@@ -12,17 +12,16 @@ export function Jobs() {
           description="Mi trayectoria profesional y los principales logros."
         />
       </Reveal>
-      <div className="timeline">
-        {jobs.slice(0, 3).map((job, index) => (
-          <Reveal
+      <ScrollReveal className="timeline" stagger>
+        {jobs.slice(0, 3).map((job) => (
+          <ScrollRevealItem
             key={job.dates}
             className="timeline-item"
-            delay={staggerDelay(index)}
           >
             <JobExperienceCard {...job} />
-          </Reveal>
+          </ScrollRevealItem>
         ))}
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

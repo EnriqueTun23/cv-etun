@@ -3,6 +3,7 @@ import { useMotionPreference } from "~/components/motion/useMotionPreference";
 import heroImage from "~/assets/images/hero/kike2.png";
 import { destinations } from "~/data/portfolio";
 import { Destination, Icon } from "~/components/PortfolioUI";
+import { ScrollReveal, ScrollRevealItem } from "~/components/motion/ScrollReveal";
 
 export function Hero() {
   const reduced = useMotionPreference();
@@ -27,9 +28,9 @@ export function Hero() {
             <br className="desktop-break" /> y con impacto real.
           </motion.p>
           <motion.div className="hero-actions" {...entrance(0.28)}>
-            <a className="button button-primary" href="#proyectos">
+            <motion.a className="button button-primary" href="#proyectos" whileHover={reduced ? undefined : { y: -6 }}>
               Ver mis proyectos <Icon name="arrow" />
-            </a>
+            </motion.a>
             <Destination
               href={destinations.cv}
               className="button button-outline"
@@ -117,22 +118,22 @@ export function Hero() {
           </motion.div>
         </div>
       </div>
-      <motion.div className="stats glass-panel" {...entrance(0.4)}>
+      <ScrollReveal className="stats glass-panel" delay={0.25} stagger>
         {[
           { icon: "code", value: "+3 años", label: "de experiencia" },
           { icon: "layers", value: "+10", label: "proyectos desarrollados" },
           { icon: "users", value: "3", label: "empresas" },
           { icon: "rocket", value: "100%", label: "enfoque en soluciones" },
         ].map((item) => (
-          <div className="stat hover-panel" key={item.label}>
+          <ScrollRevealItem className="stat hover-panel" key={item.label}>
             <Icon name={item.icon} />
             <div>
               <strong>{item.value}</strong>
               <span>{item.label}</span>
             </div>
-          </div>
+          </ScrollRevealItem>
         ))}
-      </motion.div>
+      </ScrollReveal>
     </section>
   );
 }

@@ -1,5 +1,6 @@
 import { useRef, useState, type KeyboardEvent } from "react";
 import { useAnimatedList } from "~/components/motion/useAnimatedList";
+import { ScrollReveal, ScrollRevealItem } from "~/components/motion/ScrollReveal";
 import { education, skillCategories, skillsByCategory } from "~/data/portfolio";
 import {
   Icon,
@@ -30,25 +31,25 @@ export function Skills() {
       <section id="formacion" className="education">
         <Reveal>
           <SectionHeading icon="graduation" title="Formación académica" />
-          <div className="education-list">
-            {[education[0], education[2]].map((item, index) => (
-              <article
+          <ScrollReveal className="education-list" stagger>
+            {education.map((item, index) => (
+              <ScrollRevealItem
                 className="education-card glass-panel hover-panel"
                 key={item.title}
               >
                 <span
                   className={`education-mark ${index === 0 ? "university" : ""}`}
                 >
-                  <Icon name={index === 0 ? "graduation" : "award"} />
+                  <Icon name={index === 2 ? "award" : "graduation"} />
                 </span>
                 <div>
                   <h3>{item.title}</h3>
                   <p>{item.institution}</p>
                   <p>{item.dates}</p>
                 </div>
-              </article>
+              </ScrollRevealItem>
             ))}
-          </div>
+          </ScrollReveal>
         </Reveal>
       </section>
       <section id="habilidades" className="skills">

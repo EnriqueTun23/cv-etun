@@ -1,5 +1,6 @@
 import workspaceImage from "~/assets/images/about/workspace.webp";
 import { Icon, Reveal } from "~/components/PortfolioUI";
+import { ScrollReveal, ScrollRevealItem } from "~/components/motion/ScrollReveal";
 
 export function About() {
   return (
@@ -30,7 +31,7 @@ export function About() {
           tecnologías modernas, arquitectura limpia y la creación de productos
           de calidad.
         </p>
-        <div className="services">
+        <ScrollReveal className="services" stagger>
           {[
             { icon: "code", title: "Desarrollo", text: "Web y móvil" },
             {
@@ -44,15 +45,15 @@ export function About() {
               text: "Rendimiento y escalabilidad",
             },
           ].map((item) => (
-            <div className="service glass-panel hover-panel" key={item.title}>
+            <ScrollRevealItem className="service glass-panel hover-panel" key={item.title}>
               <Icon name={item.icon} />
               <div>
                 <h3>{item.title}</h3>
                 <span>{item.text}</span>
               </div>
-            </div>
+            </ScrollRevealItem>
           ))}
-        </div>
+        </ScrollReveal>
       </Reveal>
     </section>
   );
