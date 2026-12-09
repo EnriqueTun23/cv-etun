@@ -44,7 +44,7 @@ export function About() {
               text: "Rendimiento y escalabilidad",
             },
           ].map((item) => (
-            <div className="service glass-panel" key={item.title}>
+            <div className="service glass-panel hover-panel" key={item.title}>
               <Icon name={item.icon} />
               <div>
                 <h3>{item.title}</h3>

@@ -124,7 +124,7 @@ export function Hero() {
           { icon: "users", value: "3", label: "empresas" },
           { icon: "rocket", value: "100%", label: "enfoque en soluciones" },
         ].map((item) => (
-          <div className="stat" key={item.label}>
+          <div className="stat hover-panel" key={item.label}>
             <Icon name={item.icon} />
             <div>
               <strong>{item.value}</strong>

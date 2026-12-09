@@ -12,7 +12,7 @@ export function JobExperienceCard({
   description,
 }: JobExperienceCardProps) {
   return (
-    <article className="job-row glass-panel">
+    <article className="job-row glass-panel hover-panel">
       <div className="job-logo">{logo}</div>
       <div className="job-role">
         <h3>{title}</h3>

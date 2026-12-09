@@ -32,7 +32,10 @@ export function Skills() {
           <SectionHeading icon="graduation" title="Formación académica" />
           <div className="education-list">
             {[education[0], education[2]].map((item, index) => (
-              <article className="education-card glass-panel" key={item.title}>
+              <article
+                className="education-card glass-panel hover-panel"
+                key={item.title}
+              >
                 <span
                   className={`education-mark ${index === 0 ? "university" : ""}`}
                 >
